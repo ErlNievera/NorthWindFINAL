@@ -1,0 +1,44 @@
+﻿@model NorthWind.UI.Models.OrderViewModel
+
+@{
+    ViewData["Title"] = "Order Details";
+}
+
+<div class="container mt-4">
+    <h2>Order Details</h2>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Order ID</label>
+                <p class="form-control-plaintext">@Model.OrderId</p>
+            </div>
+
+            <div class="form-group">
+                <label>Order Date</label>
+                <p class="form-control-plaintext">@Model.OrderDate.ToString("yyyy-MM-dd")</p>
+            </div>
+
+            <div class="form-group">
+                <label>Customer ID</label>
+                <p class="form-control-plaintext">@Model.CustomerId</p>
+            </div>
+
+            <div class="form-group">
+                <label>Employee ID</label>
+                <p class="form-control-plaintext">@Model.EmployeeId</p>
+            </div>
+
+            <div class="form-group">
+                <label>Shipper ID</label>
+                <p class="form-control-plaintext">@Model.ShipperId</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-group mt-3">
+        <a asp-action="Edit" asp-route-id="@Model.OrderId" class="btn btn-warning">Edit Order</a>
+        <a asp-action="Index" class="btn btn-secondary ml-2">Back to Orders</a>
+    </div>
+</div>

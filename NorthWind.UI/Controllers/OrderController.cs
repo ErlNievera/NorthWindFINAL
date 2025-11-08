@@ -55,22 +55,22 @@ namespace NorthWind.UI.Controllers
             return View(order);
         }
 
+
         [HttpPost]
         public async Task<IActionResult> Edit(int id, OrderViewModel model)
         {
             AddAuthHeader();
             var json = JsonConvert.SerializeObject(model);
             var response = await _httpClient.PutAsync($"{_baseUrl}/{id}", new StringContent(json, Encoding.UTF8, "application/json"));
-            if (!response.IsSuccessStatusCode) return View(model);
-            return RedirectToAction(nameof(Index));
+            if (!response.IsSuccessStatusCode)
+            {
+                // Optionally add some error handling here
+                return View(model); // Return the model in case of failure
+            }
+
+            return RedirectToAction(nameof(Index)); // Redirect to Index after a successful update
         }
 
-        public async Task<IActionResult> Delete(int id)
-        {
-            AddAuthHeader();
-            await _httpClient.DeleteAsync($"{_baseUrl}/{id}");
-            return RedirectToAction(nameof(Index));
-        }
 
         public async Task<IActionResult> Details(int id)
         {
@@ -81,5 +81,6 @@ namespace NorthWind.UI.Controllers
             var order = JsonConvert.DeserializeObject<OrderViewModel>(json);
             return View(order);
         }
+
     }
 }

@@ -1,0 +1,42 @@
+﻿@model NorthWind.UI.Models.OrderViewModel
+
+@{
+    ViewData["Title"] = "Edit Order";
+}
+
+<div class="container mt-4">
+    <h2>Edit Order</h2>
+    <hr />
+
+    <form asp-action="Edit" method="post">
+        <div class="form-group">
+            <label for="OrderId">Order ID</label>
+            <input type="text" class="form-control" id="OrderId" name="OrderId" value="@Model.OrderId" readonly />
+        </div>
+
+        <div class="form-group">
+            <label for="OrderDate">Order Date</label>
+            <input type="date" class="form-control" id="OrderDate" name="OrderDate" value="@Model.OrderDate.ToString("yyyy-MM-dd")" required />
+        </div>
+
+        <div class="form-group">
+            <label for="CustomerId">Customer ID</label>
+            <input type="number" class="form-control" id="CustomerId" name="CustomerId" value="@Model.CustomerId" required />
+        </div>
+
+        <div class="form-group">
+            <label for="EmployeeId">Employee ID</label>
+            <input type="number" class="form-control" id="EmployeeId" name="EmployeeId" value="@Model.EmployeeId" required />
+        </div>
+
+        <div class="form-group">
+            <label for="ShipperId">Shipper ID</label>
+            <input type="number" class="form-control" id="ShipperId" name="ShipperId" value="@Model.ShipperId" required />
+        </div>
+
+        <div class="form-group mt-3">
+            <button type="submit" class="btn btn-success">Save Changes</button>
+            <a asp-action="Index" class="btn btn-secondary ml-2">Cancel</a>
+        </div>
+    </form>
+</div>

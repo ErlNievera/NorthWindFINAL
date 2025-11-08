@@ -1,32 +1,25 @@
-﻿@model IEnumerable<NorthWind.UI.Models.ShipperDto>
+﻿@model NorthWind.UI.Models.ShipperDto
 
-<h2>Shippers</h2>
-
-<p>
-    <a asp-action="Create" class="btn btn-primary">Add New Shipper</a>
-</p>
-
-@if (Model != null && Model.Any())
-{
-    <table class="table table-striped mt-3">
-        <thead>
-            <tr>
-                <th>Company Name</th>
-                <th>Phone</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var shipper in Model)
-            {
-                <tr>
-                    <td>@shipper.CompanyName</td>
-                    <td>@shipper.Phone</td>
-                </tr>
-            }
-        </tbody>
-    </table>
+@{
+    ViewData["Title"] = "Create Shipper";
 }
-else
-{
-    <p>No shippers found.</p>
-}
+
+<h2>Create New Shipper</h2>
+<hr />
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label for="CompanyName">Company Name</label>
+        <input type="text" class="form-control" id="CompanyName" name="CompanyName" required />
+    </div>
+
+    <div class="form-group">
+        <label for="Phone">Phone</label>
+        <input type="text" class="form-control" id="Phone" name="Phone" required />
+    </div>
+
+    <div class="form-group mt-3">
+        <button type="submit" class="btn btn-success">Create Shipper</button>
+        <a asp-action="Index" class="btn btn-secondary ml-2">Cancel</a>
+    </div>
+</form>

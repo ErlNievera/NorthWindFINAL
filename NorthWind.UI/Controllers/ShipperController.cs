@@ -25,6 +25,33 @@ namespace NorthWind.UI.Controllers
             if (!string.IsNullOrEmpty(token))
                 _client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
         }
+        public async Task<IActionResult> Edit(int id)
+        {
+            AddAuth();
+            var res = await _client.GetAsync($"{_baseUrl}/{id}");
+            if (!res.IsSuccessStatusCode) return NotFound();
+            var json = await res.Content.ReadAsStringAsync();
+            var shipper = JsonConvert.DeserializeObject<ShipperDto>(json);
+            return View(shipper);
+        }
+        [HttpPost]
+        public async Task<IActionResult> Edit(ShipperDto model)
+        {
+            AddAuth();
+            var json = JsonConvert.SerializeObject(model);
+            var content = new StringContent(json, Encoding.UTF8, "application/json");
+            var res = await _client.PutAsync($"{_baseUrl}/{model.Id}", content);
+
+            if (!res.IsSuccessStatusCode)
+            {
+                ViewBag.Error = "Update failed";
+                return View(model);
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
+
+
 
         public async Task<IActionResult> Index()
         {
@@ -47,5 +74,13 @@ namespace NorthWind.UI.Controllers
             if (!res.IsSuccessStatusCode) { ViewBag.Error = "Create failed"; return View(model); }
             return RedirectToAction(nameof(Index));
         }
+        [HttpPost]
+        public async Task<IActionResult> Delete(int id)
+        {
+            AddAuth();
+            var res = await _client.DeleteAsync($"{_baseUrl}/{id}");
+            return RedirectToAction(nameof(Index));
+        }
+
     }
 }

@@ -35,6 +35,37 @@ namespace NorthWind.UI.Controllers
             var data = JsonConvert.DeserializeObject<List<SupplierDto>>(json);
             return View(data);
         }
+        public async Task<IActionResult> Edit(int id)
+        {
+            AddAuth();
+            var response = await _client.GetAsync($"{_baseUrl}/{id}");
+            if (!response.IsSuccessStatusCode)
+            {
+                return NotFound();
+            }
+
+            var json = await response.Content.ReadAsStringAsync();
+            var supplier = JsonConvert.DeserializeObject<SupplierDto>(json);
+            return View(supplier);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Edit(SupplierDto model)
+        {
+            AddAuth();
+            var json = JsonConvert.SerializeObject(model);
+            var content = new StringContent(json, Encoding.UTF8, "application/json");
+
+            var response = await _client.PutAsync($"{_baseUrl}/{model.Id}", content);
+
+            if (!response.IsSuccessStatusCode)
+            {
+                ViewBag.Error = "Update failed";
+                return View(model); // Return the model with error message
+            }
+
+            return RedirectToAction(nameof(Index)); // Redirect to Index after successful update
+        }
 
         public IActionResult Create() => View();
 
